@@ -1,4 +1,3 @@
-
 <?php
 declare(strict_types=1);
 
@@ -54,7 +53,6 @@ $method = $_SERVER['REQUEST_METHOD'];
 $id = $_GET['id'] ?? null;
 
 try {
-
     $connection = db();
 
     switch ($method) {
@@ -62,7 +60,6 @@ try {
         case 'GET':
 
             if ($id !== null) {
-
                 if (!ctype_digit((string) $id) || (int) $id < 1) {
                     respond(404, ['error' => 'not found']);
                 }
@@ -198,6 +195,5 @@ try {
     }
 
 } catch (Throwable $e) {
-
     respond(500, ['error' => 'server error']);
 }
