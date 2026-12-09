@@ -6,8 +6,6 @@ header('Content-Type: application/json');
 
 require_once __DIR__ . '/../../src/db.php';
 
-$connection = db();
-
 function respond($status, $data)
 {
     http_response_code($status);
@@ -56,6 +54,8 @@ $method = $_SERVER['REQUEST_METHOD'];
 $id = $_GET['id'] ?? null;
 
 try {
+
+    $connection = db();
 
     switch ($method) {
 
@@ -109,13 +109,13 @@ try {
                 $data['stock'] ?? 0
             ]);
 
-            $id = $connection->lastInsertId();
+            $newId = $connection->lastInsertId();
 
             $query = $connection->prepare(
                 'SELECT * FROM products WHERE id = ?'
             );
 
-            $query->execute([$id]);
+            $query->execute([$newId]);
 
             respond(201, $query->fetch(PDO::FETCH_ASSOC));
 
